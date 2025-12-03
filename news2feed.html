@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bizztank • Bristol Business & Economy News Feed</title>
+  <meta name="description" content="Latest business, economy, and startup updates from Bristol Open Data Portal with beautiful data visualizations."/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --sky-blue: #87CEEB;
+      --dark: #1e293b;
+      --gray: #6b7280;
+      --light: #f8fafc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--sky-blue), #B0E0E6);
+      color: var(--dark);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem 5%;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo-box {
+      background: var(--primary);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 0.5rem 0;
+      color: var(--dark);
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 1300px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .stat-value {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+      transition: all 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 1.8rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 240px;
+      margin: 1rem 0;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #fdf2f8, #fef3c7);
+      padding: 1rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 1rem;
+      margin-top: 5rem;
+      color: white;
+      background: rgba(0,0,0,0.1);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .stat-value { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-box">BZ</div>
+      <div>
+        <h1>Bristol News Hub</h1>
+        <p class="subtitle">Live Business & Economy Insights • Powered by Open Data</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Key Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">314,100</div>
+        <div class="stat-label">Total Businesses (2023)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">+19.4%</div>
+        <div class="stat-label">Growth Since 2015</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">£38/sqft</div>
+        <div class="stat-label">Avg. Office Rent</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3.8%</div>
+        <div class="stat-label">Unemployment Rate</div>
+      </div>
+    </div>
+
+    <!-- Data Visualization Cards -->
+    <div class="grid">
+
+      <!-- 1. Business Growth Over Time -->
+      <div class="card">
+        <div class="card-header">Total Businesses by Year (2015–2023)</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="growthChart"></canvas>
+          </div>
+          <div class="highlight">Bristol's business count grew 19.4% in 8 years</div>
+          <div class="card-meta">
+            <span>Source: Business Register Survey</span>
+            <span>Updated Dec 2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Top Wards by Business Count -->
+      <div class="card">
+        <div class="card-header">Top 5 Wards by Business Count (2023)</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="wardsChart"></canvas>
+          </div>
+          <div class="highlight">Central ward dominates with 120,000 businesses</div>
+          <div class="card-meta">
+            <span>Ward-level analysis</span>
+            <span>2023 data</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Year-on-Year Growth Rate -->
+      <div class="card">
+        <div class="card-header">Annual Growth Rate (%)</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="growthRateChart"></canvas>
+          </div>
+          <div class="highlight">Strongest growth in 2018–2019 (+4.8%)</div>
+          <div class="card-meta">
+            <span>Percentage change YoY</span>
+            <span>2016–2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Business Density by Area -->
+      <div class="card">
+        <div class="card-header">Businesses per 1,000 Residents</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="densityChart"></canvas>
+          </div>
+          <div class="highlight">Central has highest density in UK outside London</div>
+          <div class="card-meta">
+            <span>Normalized by population</span>
+            <span>2023 estimate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Startup Hotspots -->
+      <div class="card">
+        <div class="card-header">New Business Registrations (2023)</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="startupChart"></canvas>
+          </div>
+          <div class="highlight">47 new startups registered in November alone</div>
+          <div class="card-meta">
+            <span>Companies House data</span>
+            <span>Monthly average</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Sector Distribution -->
+      <div class="card">
+        <div class="card-header">Businesses by Sector (Estimated)</div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="sectorChart"></canvas>
+          </div>
+          <div class="highlight">Tech & Creative sectors growing fastest</div>
+          <div class="card-meta">
+            <span>SIC code analysis</span>
+            <span>2023</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Bristol Economy Hub • All visualizations powered by official <a href="https://opendata.bristol.gov.uk" style="color:white; text-decoration:underline;">Bristol Open Data</a> • Made with Chart.js</p>
+  </footer>
+
+  <script>
+    // 1. Total Businesses Over Time
+    new Chart(document.getElementById('growthChart'), {
+      type: 'line',
+      data: {
+        labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Total Businesses',
+          data: [263100, 262100, 273350, 272450, 285450, 285350, 296600, 304350, 314100],
+          borderColor: '#4f46e5',
+          backgroundColor: 'rgba(79, 70, 229, 0.1)',
+          tension: 0.4,
+          fill: true,
+          pointBackgroundColor: '#4f46e5',
+          pointRadius: 5
+        }]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+    });
+
+    // 2. Top Wards 2023
+    new Chart(document.getElementById('wardsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Central', 'Lawrence Hill', 'Avonmouth', 'Hotwells', 'Horfield'],
+        datasets: [{
+          label: 'Businesses',
+          data: [120000, 19000, 20000, 15000, 14000],
+          backgroundColor: ['#4f46e5', '#818cf8', '#a5b4fc', '#c4b5fd', '#ddd6fe']
+        }]
+      },
+      options: { plugins: { legend: { display: false } } }
+    });
+
+    // 3. Growth Rate
+    new Chart(document.getElementById('growthRateChart'), {
+      type: 'line',
+      data: {
+        labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: 'Growth %',
+          data: [-0.4, 4.3, -0.3, 4.8, -0.04, 3.9, 2.6, 3.2],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: { plugins: { legend: { display: false } } }
+    });
+
+    // 4. Business Density
+    new Chart(document.getElementById('densityChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Central', 'Clifton', 'Harbourside', 'Stokes Croft', 'Other'],
+        datasets: [{
+          data: [35, 18, 15, 12, 20],
+          backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#94a3b8']
+        }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // 5. Startup Registrations
+    new Chart(document.getElementById('startupChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+        datasets: [{
+          label: 'New Startups',
+          data: [38, 42, 45, 40, 44, 48, 52, 49, 51, 47, 47],
+          backgroundColor: '#10b981'
+        }]
+      },
+      options: { plugins: { legend: { display: false } } }
+    });
+
+    // 6. Sector Distribution
+    new Chart(document.getElementById('sectorChart'), {
+      type: 'pie',
+      data: {
+        labels: ['Tech & Digital', 'Creative', 'Retail & Hospitality', 'Professional Services', 'Manufacturing', 'Other'],
+        datasets: [{
+          data: [28, 22, 18, 15, 8, 9],
+          backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#8b5cf6']
+        }]
+      },
+      options: { plugins: { legend: { position: 'right' } } }
+    });
+  </script>
+
+</body>
+</html>

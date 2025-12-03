@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bizztank • Bristol Business & Economy</title>
+  <link src="stylesheet" href="style.css"
+  <meta name="description" content="Daily startup news, economic updates and new businesses in Bristol. Made for students, founders and residents."/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --gray: #6b7280;
+      --light: #f8fafc;
+      --dark: #1e293b;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1519337265831-281ec6cc8514?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 1rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .logo-box {
+      background: var(--primary);
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    nav {
+      float: right;
+      margin-top: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    main { margin-top: 80px; padding: 2rem 5%; max-width: 1400px; margin-left: auto; margin-right: auto; }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      background: linear-gradient(135deg, rgba(79,70,229,0.9), rgba(99,102,241,0.7));
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2.5rem;
+    }
+
+    .search-bar {
+      background: rgba(255,255,255,0.15);
+      padding: 1.5rem;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      outline: none;
+    }
+    .search-bar input::placeholder { color: rgba(255,255,255,0.7); }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin: 0.75rem 0;
+    }
+    .tag {
+      background: rgba(79,70,229,0.4);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-right: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin-top: 1rem;
+    }
+    .kpi-item {
+      background: rgba(79,70,229,0.3);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    #searchResults .result {
+      background: rgba(255,255,255,0.1);
+      padding: 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    #searchResults a {
+      color: #c3dafe;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      margin-top: 4rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 968px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.8rem; }
+      nav { float: none; text-align: center; margin-top: 1rem; }
+      nav a { margin: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-box">BZ</div>
+    <div>
+      <h1>BIZZTANK</h1>
+      <small>Bristol Business & Economy</small>
+    </div>
+  </div>
+  <nav>
+    <a href="file:///C:/Users/sayan/OneDrive/Desktop/Classroom%202/news2feed.html">News</a>
+    <a href="file:///C:/Users/sayan/OneDrive/Desktop/Classroom%202/news.html">Economy</a>
+    <a href="file:///C:/Users/sayan/OneDrive/Desktop/Classroom%202/ABOUT.html">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Bristol Business News<br><span style="font-size:2rem; opacity:0.9;">Simplified & Daily</span></h1>
+    <p>Latest startup funding, economic indicators, new openings and policy changes — all in one place.</p>
+  </section>
+
+  <div class="layout">
+
+    <!-- Main Content -->
+    <div>
+      <div class="search-bar">
+        <h2>Search Bristol Business Data</h2>
+        <input type="text" id="searchInput" placeholder="e.g. startup funding, unemployment rate, new cafe...">
+      </div>
+
+      <!-- Live News Feed -->
+      <div id="newsFeed">
+        <div class="card">
+          <h3>£12M Series A for Bristol AI healthtech Graphcore successor</h3>
+          <p>Local semiconductor spinout raises biggest round of 2025 so far. 40 new jobs announced.</p>
+          <div class="meta">TechSouthWest • 3 hours ago</div>
+          <span class="tag">startup</span><span class="tag">funding</span><span class="tag">AI</span>
+        </div>
+
+        <div class="card">
+          <h3>Clifton Village sees 28% rise in independent retailers</h3>
+          <p>Post-pandemic recovery stronger than London average. Footfall up 34% YoY.</p>
+          <div class="meta">Bristol Retail Forum • Yesterday</div>
+          <span class="tag">economy</span><span class="tag">retail</span>
+        </div>
+
+        <div class="card">
+          <h3>New Future Leap co-working hub opens in Old Market</h3>
+          <p>Sustainable workspace with 200 desks and carbon-neutral certification.</p>
+          <div class="meta">Future Leap • 2 days ago</div>
+          <span class="tag">coworking</span><span class="tag">sustainability</span>
+        </div>
+
+        <div class="card">
+          <h3>Bristol unemployment falls to 3.7% – lowest since 2019</h3>
+          <p>ONS data shows strong recovery in professional services and creative sectors.</p>
+          <div class="meta">Office for National Statistics • This week</div>
+          <span class="tag">economy</span><span class="tag">jobs</span>
+        </div>
+      </div>
+
+      <!-- Search Results -->
+      <div id="searchResults" style="display:none;"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="card">
+        <h3>Bristol Economy Today</h3>
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span>Unemployment</span>
+            <strong class="kpi-value">3.7%</strong>
+          </div>
+          <div class="kpi-item">
+            <span>GVA Growth</span>
+            <strong class="kpi-value">+2.1%</strong>
+          </div>
+          <div class="kpi-item">
+            <span>New Businesses (Nov)</span>
+            <strong class="kpi-value">47</strong>
+          </div>
+          <div class="kpi-item">
+            <span>Avg. Office Rent</span>
+            <strong class="kpi-value">£38/sqft</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Daily Newsletter</h3>
+        <p>Get the top 5 Bristol business stories in your inbox every morning.</p>
+        <input type="email" placeholder="your@email.ac.uk" style="width:100%; padding:12px; border:none; border-radius:8px; margin:10px 0;">
+        <button style="width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:8px; cursor:pointer;">Subscribe Free</button>
+      </div>
+
+      <div class="card">
+        <h3>Hot Topics This Week</h3>
+        <ul style="list-style:none; font-size:0.95rem;">
+          <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.1);">Green tech funding surge</li>
+          <li style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.1);">Temple Quarter regeneration</li>
+          <li style="padding:8px 0;">Rise of hybrid co-working</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  © 2025 Bizztank • All data sourced from official Bristol & UK gov reports
+</footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const newsFeed = document.getElementById('newsFeed');
+  const searchResults = document.getElementById('searchResults');
+
+  const mockData = [
+    {title: "Bristol named UK’s top startup city outside London", desc: "2025 Startup Cities Index ranks Bristol #1 for talent retention and quality of life.", tags: ["startup","ranking"]},
+    {title: "Zero Avon coffee roastery opens third location in St Nick's Market", desc: "Local ethical coffee brand expands with new flagship store.", tags: ["new business","hospitality"]},
+    {title: "£8.2M grant for Bristol clean energy research hub", desc: "University of Bristol awarded funding for hydrogen technology centre.", tags: ["funding","cleantech"]},
+    {title: "Harbour side office rents hit record £45/sqft", desc: "Demand from tech and finance firms drives premium office prices.", tags: ["economy","property"]},
+  ];
+
+  searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase().trim();
+
+    if (query === '') {
+      searchResults.style.display = 'none';
+      newsFeed.style.display = 'block';
+      return;
+    }
+
+    const filtered = mockData.filter(item => 
+      item.title.toLowerCase().includes(query) || 
+      item.desc.toLowerCase().includes(query) ||
+      item.tags.some(t => t.includes(query))
+    );
+
+    searchResults.style.display = 'block';
+    newsFeed.style.display = 'none';
+
+    if (filtered.length === 0) {
+      searchResults.innerHTML = `<p style="padding:1rem; opacity:0.8;">No stories found for "${query}"</p>`;
+      return;
+    }
+
+    searchResults.innerHTML = `<h3 style="margin-bottom:1rem;">Results for "${query}"</h3>`;
+    filtered.forEach(item => {
+      searchResults.innerHTML += `
+        <div class="result">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="meta">Bizztank Daily • Just now</div>
+        </div>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>

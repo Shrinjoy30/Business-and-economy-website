@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bristol Business & Economy | Open Data Hub</title>
+  <meta name="description" content="Latest business, economy, and startup updates from Bristol Open Data Portal"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sky-blue: #87CEEB;
+      --dark-blue: #1E90FF;
+      --white: #ffffff;
+      --light-gray: #f0f8ff;
+      --gray: #555;
+      --dark: #222;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #87CEEB, #B0E0E6);
+      color: var(--dark);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1.5rem 5%;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+
+    .logo-box {
+      background: var(--dark-blue);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin: 1rem 0 0.5rem;
+      color: var(--dark);
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .search-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .search-container h2 {
+      margin-bottom: 1rem;
+      color: var(--dark-blue);
+    }
+
+    #searchInput {
+      width: 100%;
+      max-width: 600px;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--dark-blue);
+      box-shadow: 0 0 0 4px rgba(30, 144, 255, 0.2);
+    }
+
+    #recordCount {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+
+    .stat-label {
+      color: var(--gray);
+      margin-top: 0.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+
+    .card-header {
+      background: var(--dark-blue);
+      color: white;
+      padding: 1rem;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+    }
+
+    .card-desc {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--sky-blue);
+      color: var(--dark-blue);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-right: 8px;
+      font-weight: 500;
+    }
+
+    .loading, .no-results {
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.2rem;
+      color: var(--gray);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      margin-top: 2rem;
+    }
+
+    th {
+      background: var(--dark-blue);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    tr:hover {
+      background: #f5fbff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-top: 4rem;
+      color: white;
+      background: rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.8rem; }
+      table { font-size: 0.9rem; }
+      th, td { padding: 0.8rem; }
+    }
+  </style>
+  <!-- PapaParse for CSV parsing (offline compatible via CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-box">BZ</div>
+      <div>
+        <h1>Bristol Economy Hub</h1>
+        <p class="subtitle">Real-time Business & Economy Updates from Bristol Open Data</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="search-container">
+      <h2>Search Business & Economy Datasets</h2>
+      <input type="text" id="searchInput" placeholder="Type keywords: Ashley, 2015, 10000..." />
+      <div id="recordCount"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="totalDatasets">0</div>
+        <div class="stat-label">Total Datasets</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="lastUpdated">-</div>
+        <div class="stat-label">Latest Update</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">Offline</div>
+        <div class="stat-label">Data Source</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Official & Free</div>
+      </div>
+    </div>
+
+    <div id="results">
+      <div class="loading">Loading embedded data...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Bristol Economy Hub • Powered by <a href="https://opendata.bristol.gov.uk" style="color:white; text-decoration:underline;">Bristol Open Data Portal</a> • Made for University Assignment</p>
+  </footer>
+
+  <script>
+    // Embedded CSV data (no fetch needed - fully offline compatible)
+    const csvText = `OBJECTID,WARD_CODE,WARD_NAME,Y2015,Y2016,Y2017,Y2018,Y2019,Y2020,Y2021,Y2022,Y2023
+1,E05010885,Ashley,7000,7000,8000,8000,10000,10000,10000,10000,10000
+2,E05010886,Avonmouth and Lawrence Weston,19000,19000,19000,20000,20000,20000,19000,20000,20000
+3,E05010887,Bedminster,8000,8000,8000,8000,9000,9000,9000,10000,10000
+4,E05010888,Bishopston and Ashley Down,3500,3000,3000,3500,3500,3000,3000,3500,3500
+5,E05010889,Bishopsworth,4500,4500,4500,4500,4500,4500,4500,6000,7000
+6,E05010890,Brislington East,5000,5000,4500,4500,5000,5000,7000,6000,6000
+7,E05010891,Brislington West,7000,7000,7000,7000,7000,7000,7000,7000,7000
+8,E05010892,Central,88000,91000,95000,97000,104000,105000,111000,113000,120000
+9,E05010893,Clifton,7000,7000,8000,8000,8000,8000,8000,8000,8000
+10,E05010894,Clifton Down,6000,6000,7000,7000,8000,7000,7000,7000,7000
+11,E05010895,Cotham,2000,1750,2250,2000,2000,2250,2250,2000,2000
+12,E05010896,Easton,2500,3000,2500,2500,2500,2250,2500,2500,2500
+13,E05010897,Eastville,3000,3500,3500,3500,3500,4000,3000,3500,3000
+14,E05010898,Filwood,2500,2500,3000,3000,3000,3500,3500,3500,3500
+15,E05010899,Frome Vale,5000,4500,4500,4500,4500,4500,5000,5000,5000
+16,E05010900,Hartcliffe and Withywood,2500,2500,3000,2500,2500,3500,3500,3000,4500
+17,E05010901,Henbury and Brentry,2250,2250,2250,2000,2250,2000,2250,2250,2000
+18,E05010902,Hengrove and Whitchurch Park,7000,7000,7000,7000,6000,6000,6000,7000,7000
+19,E05010903,Hillfields,3000,3000,2500,3000,2500,2500,2500,2500,2500
+20,E05010904,Horfield,12000,12000,13000,13000,13000,14000,14000,15000,14000
+21,E05010905,Hotwells and Harbourside,13000,11000,12000,12000,13000,13000,14000,14000,15000
+22,E05010906,Knowle,2500,2000,2250,2250,2250,2250,2250,2250,2250
+23,E05010907,Lawrence Hill,18000,17000,19000,16000,17000,16000,17000,18000,19000
+24,E05010908,Lockleaze,4000,3000,3500,3500,3500,3500,4000,3500,4000
+25,E05010909,Redland,3500,3000,3500,3000,3500,3000,4000,4000,3500
+26,E05010910,St George Central,2000,2250,2250,2000,2000,2250,2000,2000,2000
+27,E05010911,St George Troopers Hill,600,600,600,700,700,600,600,600,600
+28,E05010912,St George West,1750,1750,1750,1750,1750,1500,1750,1750,1750
+29,E05010913,Southmead,2500,2500,2500,2500,2500,2500,2500,2500,2500
+30,E05010914,Southville,7000,8000,7000,7000,7000,6000,6000,6000,6000
+31,E05010915,Stockwood,1250,1250,1250,1250,1250,1250,1250,1250,1250
+32,E05010916,Stoke Bishop,1750,1750,1750,1750,1750,2000,1750,2250,2250
+33,E05010917,Westbury-on-Trym and Henleaze,7000,7000,7000,7000,7000,7000,8000,8000,8000
+34,E05010918,Windmill Hill,1500,1500,1500,1250,1500,1500,1500,1500,1500
+35,,Bristol,263100,262100,273350,272450,285450,285350,296600,304350,314100`;
+
+    // Integrated JS logic (from SearchTable.js, adapted for offline use)
+    let csvData = [];  // Will hold all rows (array of objects)
+
+    // Parse the embedded CSV data (no fetch or internet needed for data)
+    try {
+      const parsed = Papa.parse(csvText, {
+        header: true,          // first row = column names
+        dynamicTyping: true,   // numbers stay numbers
+        skipEmptyLines: true
+      });
+      csvData = parsed.data;
+      renderTable(csvData);          // show everything on first load
+      updateCounter(csvData.length);
+      updateStats(csvData);
+    } catch (err) {
+      document.getElementById("results").innerHTML =
+        `<div class="no-results">Error parsing data<br>${err.message}</div>`;
+    }
+
+    // Render any array of rows as a nice table
+    function renderTable(rows) {
+      if (rows.length === 0) {
+        document.getElementById("results").innerHTML = '<div class="no-results">No records found</div>';
+        return;
+      }
+
+      const container = document.getElementById("results");
+      let html = '<table><thead><tr>';
+      const headers = Object.keys(rows[0]);
+
+      headers.forEach(h => html += `<th>${h.replace(/_/g, " ")}</th>`);
+      html += '</tr></thead><tbody>';
+
+      rows.forEach(row => {
+        html += '<tr>';
+        headers.forEach(h => {
+          const val = row[h] === null || row[h] === undefined ? '' : row[h];
+          html += `<td>${val}</td>`;
+        });
+        html += '</tr>';
+      });
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    // Update the counter above the table
+    function updateCounter(count) {
+      const el = document.getElementById("recordCount");
+      if (el) el.textContent = `${count} record${count !== 1 ? 's' : ''} found`;
+    }
+
+    // Update stats
+    function updateStats(data) {
+      document.getElementById('totalDatasets').textContent = data.length;
+      document.getElementById('lastUpdated').textContent = '2023';  // From CSV headers
+    }
+
+    // Live search on input
+    document.getElementById("searchInput").addEventListener('input', () => {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!term) {
+        renderTable(csvData);
+        updateCounter(csvData.length);
+        return;
+      }
+
+      const filtered = csvData.filter(row =>
+        Object.values(row).some(cell =>
+          cell !== null && cell.toString().toLowerCase().includes(term)
+        )
+      );
+
+      renderTable(filtered);
+      updateCounter(filtered.length);
+    });
+  </script>
+
+</body>
+</html>

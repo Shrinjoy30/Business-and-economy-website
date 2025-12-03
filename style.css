@@ -1,0 +1,180 @@
+  :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --gray: #6b7280;
+      --light: #f8fafc;
+      --dark: #1e293b;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1519337265831-281ec6cc8514?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+      color: white;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 1rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .logo-box {
+      background: var(--primary);
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    nav {
+      float: right;
+      margin-top: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover { color: var(--primary); }
+
+    main { margin-top: 80px; padding: 2rem 5%; max-width: 1400px; margin-left: auto; margin-right: auto; }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      background: linear-gradient(135deg, rgba(79,70,229,0.9), rgba(99,102,241,0.7));
+      border-radius: 20px;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2.5rem;
+    }
+
+    .search-bar {
+      background: rgba(255,255,255,0.15);
+      padding: 1.5rem;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      outline: none;
+    }
+    .search-bar input::placeholder { color: rgba(255,255,255,0.7); }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin: 0.75rem 0;
+    }
+    .tag {
+      background: rgba(79,70,229,0.4);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-right: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin-top: 1rem;
+    }
+    .kpi-item {
+      background: rgba(79,70,229,0.3);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .kpi-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    #searchResults .result {
+      background: rgba(255,255,255,0.1);
+      padding: 1.2rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    #searchResults a {
+      color: #c3dafe;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      margin-top: 4rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 968px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.8rem; }
+      nav { float: none; text-align: center; margin-top: 1rem; }
+      nav a { margin: 0 1rem; }
+    }
